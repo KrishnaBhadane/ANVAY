@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="docs/assets/anvay-hero.png" alt="ANVAY concept artwork: cooperative intelligence for Indian mixed traffic" width="100%" />
+  <img src="./anvay-hero.png" alt="ANVAY concept artwork: cooperative intelligence for Indian mixed traffic" width="100%" />
   <h1>ANVAY</h1>
   <h3>Adaptive Cooperative Mobility Intelligence</h3>
   <p><b>Sense risk. Share awareness. Warn with evidence.</b></p>
@@ -34,7 +34,7 @@ Indian roads bring together cars, two-wheelers, auto-rickshaws and pedestrians i
 
 ### A road-safety scenario
 
-<img src="docs/assets/indian-traffic-concept.png" alt="Concept illustration of Indian mixed traffic, predicted paths, road users and a potential junction conflict" width="100%" />
+<img src="./indian-traffic-concept.png" alt="Concept illustration of Indian mixed traffic, predicted paths, road users and a potential junction conflict" width="100%" />
 
 *Concept illustration: an obstructed intersection can hide an approaching two-wheeler. With suitable fresh, calibrated observations, VACIE can estimate whether the road users may occupy a conflict zone at the same time. Without such observations, ANVAY must not infer an unseen vehicle from phone motion alone.*
 
@@ -111,7 +111,7 @@ The input families can coexist. Loss of a source removes unsupported capabilitie
 
 The following images are original dashboard captures of the controlled prototype. They show its interface and the states visible at capture time, not independent proof of successful real-world deployment or completed validation. Click any screenshot to open it at full resolution.
 
-<a href="docs/assets/drive.png"><img src="docs/assets/drive.png" alt="Drive safety cockpit showing simulated road view, potential collision warning and navigation" width="100%" /></a>
+<a href="./drive.png"><img src="./drive.png" alt="Drive safety cockpit showing simulated road view, potential collision warning and navigation" width="100%" /></a>
 
 <div align="center"><b>Drive — Unified safety cockpit</b><br/>Simulation-labelled road view, driver advisory and navigation.</div>
 
@@ -119,16 +119,16 @@ The following images are original dashboard captures of the controlled prototype
 
 <table>
 <tr>
-<td width="50%" valign="top"><a href="docs/assets/drivesense.png"><img src="docs/assets/drivesense.png" alt="DriveSense acceleration graph and candidate braking event" width="100%" /></a><br/><b>DriveSense</b><br/>Motion trace, sustained-event thresholds and an explainable candidate event.</td>
-<td width="50%" valign="top"><a href="docs/assets/roadmemory.png"><img src="docs/assets/roadmemory.png" alt="RoadMemory directed map and expired Risk Passport record" width="100%" /></a><br/><b>RoadMemory</b><br/>Directed hazard map, evidence inspector and passport lifecycle. This capture shows expiry.</td>
+<td width="50%" valign="top"><a href="./drivesense.png"><img src="./drivesense.png" alt="DriveSense acceleration graph and candidate braking event" width="100%" /></a><br/><b>DriveSense</b><br/>Motion trace, sustained-event thresholds and an explainable candidate event.</td>
+<td width="50%" valign="top"><a href="./roadmemory.png"><img src="./roadmemory.png" alt="RoadMemory directed map and expired Risk Passport record" width="100%" /></a><br/><b>RoadMemory</b><br/>Directed hazard map, evidence inspector and passport lifecycle. This capture shows expiry.</td>
 </tr>
 <tr>
-<td width="50%" valign="top"><a href="docs/assets/vacie.png"><img src="docs/assets/vacie.png" alt="VACIE bus occlusion simulation and conflict inspector" width="100%" /></a><br/><b>VACIE</b><br/>Intersection simulation with trajectory, overlap and visibility analysis.</td>
-<td width="50%" valign="top"><a href="docs/assets/connect.png"><img src="docs/assets/connect.png" alt="Connect sender, backend and recipient controls before demonstration execution" width="100%" /></a><br/><b>Connect</b><br/>Two-client exchange controls, relevance and expiry testing.</td>
+<td width="50%" valign="top"><a href="./vacie.png"><img src="./vacie.png" alt="VACIE bus occlusion simulation and conflict inspector" width="100%" /></a><br/><b>VACIE</b><br/>Intersection simulation with trajectory, overlap and visibility analysis.</td>
+<td width="50%" valign="top"><a href="./connect.png"><img src="./connect.png" alt="Connect sender, backend and recipient controls before demonstration execution" width="100%" /></a><br/><b>Connect</b><br/>Two-client exchange controls, relevance and expiry testing.</td>
 </tr>
 <tr>
-<td width="50%" valign="top"><a href="docs/assets/arise.png"><img src="docs/assets/arise.png" alt="ARISE sensor health and capability registry showing unavailable sources" width="100%" /></a><br/><b>ARISE / Sensors</b><br/>Source health, unavailable capabilities and recovery controls.</td>
-<td width="50%" valign="top"><a href="docs/assets/analytics.png"><img src="docs/assets/analytics.png" alt="Analytics dashboard with simulated mobility metrics" width="100%" /></a><br/><b>Analytics</b><br/>Mobility insights and evidence reporting in simulation mode.</td>
+<td width="50%" valign="top"><a href="./arise.png"><img src="./arise.png" alt="ARISE sensor health and capability registry showing unavailable sources" width="100%" /></a><br/><b>ARISE / Sensors</b><br/>Source health, unavailable capabilities and recovery controls.</td>
+<td width="50%" valign="top"><a href="./analytics.png"><img src="./analytics.png" alt="Analytics dashboard with simulated mobility metrics" width="100%" /></a><br/><b>Analytics</b><br/>Mobility insights and evidence reporting in simulation mode.</td>
 </tr>
 </table>
 
@@ -138,7 +138,7 @@ The following images are original dashboard captures of the controlled prototype
 
 | Alerts and evidence | Scenario Lab | Benchmarks |
 | :---: | :---: | :---: |
-| [![Alerts interface](docs/assets/alerts.png)](docs/assets/alerts.png) | [![Scenario Lab interface](docs/assets/scenario-lab.png)](docs/assets/scenario-lab.png) | [![Benchmark interface](docs/assets/benchmarks.png)](docs/assets/benchmarks.png) |
+| [![Alerts interface](./alerts.png)](./alerts.png) | [![Scenario Lab interface](./scenario-lab.png)](./scenario-lab.png) | [![Benchmark interface](./benchmarks.png)](./benchmarks.png) |
 | Event history and evidence | Fixture selection and fault testing (catalog pending) | Evaluation controls (results not yet run in this capture) |
 
 </details>
