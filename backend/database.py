@@ -10,6 +10,8 @@ load_dotenv(BASE_DIR / ".env")
 
 DEFAULT_SQLITE_PATH = Path("/tmp/anvay.db") if os.getenv("VERCEL") else (BASE_DIR / "anvay.db")
 DATABASE_URL = os.getenv("DATABASE_URL", f"sqlite:///{DEFAULT_SQLITE_PATH}")
+if DATABASE_URL.startswith("postgres://"):
+    DATABASE_URL = DATABASE_URL.replace("postgres://", "postgresql://", 1)
 if DATABASE_URL.startswith("sqlite:///./"):
     rel_name = DATABASE_URL.replace("sqlite:///./", "")
     target_path = Path("/tmp") / rel_name if os.getenv("VERCEL") else (BASE_DIR / rel_name)

@@ -1,5 +1,6 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "vite",
   "buildCommand": "npm --prefix frontend install && npm --prefix frontend run build",
   "outputDirectory": "frontend/dist",
   "functions": {
@@ -21,8 +22,8 @@
   ],
   "rewrites": [
     {
-      "source": "/api/(.*)",
-      "destination": "/api/index.py"
+      "source": "/api/:path*",
+      "destination": "/api/index.py?__vpath=/api/:path*"
     },
     {
       "source": "/((?!assets/|anvay-logo\\.png|anvay-favicon\\.jpg|favicon\\.svg|icons\\.svg).*)",
