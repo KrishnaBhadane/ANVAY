@@ -1,5 +1,4 @@
 <div align="center">
-  <img src="./anvay-hero.png" alt="ANVAY concept artwork: cooperative intelligence for Indian mixed traffic" width="100%" />
   <h1>ANVAY</h1>
   <h3>Adaptive Cooperative Mobility Intelligence</h3>
   <p><b>Sense risk. Share awareness. Warn with evidence.</b></p>
