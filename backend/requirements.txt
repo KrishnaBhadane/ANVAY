@@ -1,0 +1,8 @@
+fastapi>=0.115.0
+uvicorn[standard]>=0.30.0
+sqlalchemy>=2.0.35
+python-dotenv>=1.0.1
+numpy>=1.26.4
+opencv-python-headless==4.10.0.84
+onnxruntime==1.19.2
+mediapipe==1.2.3

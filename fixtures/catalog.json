@@ -1,0 +1,36 @@
+{
+  "catalog_version": "1.0.0",
+  "policy_version": "anvay-policy-v1.0.0",
+  "fixtures": [
+    {
+      "fixture_id": "no-camera-braking",
+      "name": "No-Camera Cooperative Braking",
+      "family": "Connect + DriveSense + RoadMemory",
+      "default_seed": 101
+    },
+    {
+      "fixture_id": "mixed-urban-junction",
+      "name": "Bus Occlusion & Approaching Motorcycle (VACIE)",
+      "family": "VACIE",
+      "default_seed": 202
+    },
+    {
+      "fixture_id": "safe-crossing",
+      "name": "Harmless Timed Crossing (Different Times)",
+      "family": "VACIE",
+      "default_seed": 303
+    },
+    {
+      "fixture_id": "rural-hazard",
+      "name": "Rural Hazard Cache & TTL Expiry",
+      "family": "RoadMemory",
+      "default_seed": 404
+    },
+    {
+      "fixture_id": "fault-injection",
+      "name": "ARISE Source-Loss & Recovery Faults",
+      "family": "ARISE",
+      "default_seed": 505
+    }
+  ]
+}
