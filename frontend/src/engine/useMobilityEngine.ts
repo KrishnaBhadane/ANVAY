@@ -134,22 +134,27 @@ export function useMobilityEngine() {
   useEffect(() => {
     let active = true;
     let ws: WebSocket | null = null;
+    const isLocalHost =
+      window.location.hostname === 'localhost' ||
+      window.location.hostname === '127.0.0.1';
 
-    const proto = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
-    try {
-      ws = new WebSocket(`${proto}//${window.location.host}/ws/mobility`);
-      ws.onmessage = (evt) => {
-        if (!active || roadModeRef.current !== 'simulation') return;
-        try {
-          const pushed = JSON.parse(evt.data as string) as MobilityEngineState;
-          setEngine({ ...pushed, connected: true });
-          setLastUpdateMs(Date.now());
-        } catch {
-          // Ignore malformed WS frames
-        }
-      };
-    } catch {
-      ws = null;
+    if (isLocalHost || import.meta.env.VITE_ENABLE_WS === 'true') {
+      const proto = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
+      try {
+        ws = new WebSocket(`${proto}//${window.location.host}/ws/mobility`);
+        ws.onmessage = (evt) => {
+          if (!active || roadModeRef.current !== 'simulation') return;
+          try {
+            const pushed = JSON.parse(evt.data as string) as MobilityEngineState;
+            setEngine({ ...pushed, connected: true });
+            setLastUpdateMs(Date.now());
+          } catch {
+            // Ignore malformed WS frames
+          }
+        };
+      } catch {
+        ws = null;
+      }
     }
 
     const pullState = async () => {
