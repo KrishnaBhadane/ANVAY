@@ -1,6 +1,9 @@
 from typing import List, Tuple
 
-import cv2
+try:
+    import cv2  # type: ignore[import-untyped]
+except ImportError:
+    cv2 = None  # type: ignore[assignment]
 import numpy as np
 
 from engine.schemas import LaneState, TrackedVehicle

@@ -8,10 +8,12 @@ from sqlalchemy.orm import declarative_base, sessionmaker
 BASE_DIR = Path(__file__).resolve().parent
 load_dotenv(BASE_DIR / ".env")
 
-DATABASE_URL = os.getenv("DATABASE_URL", f"sqlite:///{BASE_DIR / 'anvay.db'}")
+DEFAULT_SQLITE_PATH = Path("/tmp/anvay.db") if os.getenv("VERCEL") else (BASE_DIR / "anvay.db")
+DATABASE_URL = os.getenv("DATABASE_URL", f"sqlite:///{DEFAULT_SQLITE_PATH}")
 if DATABASE_URL.startswith("sqlite:///./"):
     rel_name = DATABASE_URL.replace("sqlite:///./", "")
-    DATABASE_URL = f"sqlite:///{BASE_DIR / rel_name}"
+    target_path = Path("/tmp") / rel_name if os.getenv("VERCEL") else (BASE_DIR / rel_name)
+    DATABASE_URL = f"sqlite:///{target_path}"
 
 connect_args = {"check_same_thread": False} if DATABASE_URL.startswith("sqlite") else {}
 

@@ -2,7 +2,10 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Optional, Tuple
 
-import cv2
+try:
+    import cv2  # type: ignore[import-untyped]
+except ImportError:
+    cv2 = None  # type: ignore[assignment]
 import numpy as np
 
 try:

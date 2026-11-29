@@ -8,7 +8,10 @@ from typing import Dict, List, Literal
 import urllib.parse
 import urllib.request
 
-import cv2
+try:
+    import cv2  # type: ignore[import-untyped]
+except ImportError:
+    cv2 = None  # type: ignore[assignment]
 from fastapi import Depends, FastAPI, HTTPException, Response, WebSocket, WebSocketDisconnect
 from fastapi.middleware.cors import CORSMiddleware
 import numpy as np
@@ -472,6 +475,11 @@ def analyze_driver_frame(
     payload: DriverFrameRequest, db: Session = Depends(get_db)
 ) -> dict:
     """Runs MediaPipe Face Landmarker + EAR/head-pose rules on driver selfie/video frame."""
+    if cv2 is None:
+        raise HTTPException(
+            status_code=503,
+            detail="OpenCV frame decoding requires the local/edge runtime environment",
+        )
     encoded = payload.image_base64.split(",", 1)[-1]
     try:
         raw = base64.b64decode(encoded)
@@ -545,6 +553,11 @@ def analyze_road_frame(
     payload: RoadFrameRequest, db: Session = Depends(get_db)
 ) -> dict:
     """Runs YOLOX + ByteTrack + OpenCV Lane + Traffic/Safety on an encoded frame."""
+    if cv2 is None:
+        raise HTTPException(
+            status_code=503,
+            detail="OpenCV frame decoding requires the local/edge runtime environment",
+        )
     encoded = payload.image_base64.split(",", 1)[-1]
     try:
         raw = base64.b64decode(encoded)

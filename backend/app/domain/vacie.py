@@ -1,10 +1,29 @@
 import math
 from typing import Dict, List, Optional, Tuple
 
-import cv2
+try:
+    import cv2  # type: ignore[import-untyped]
+except ImportError:
+    cv2 = None  # type: ignore[assignment]
 import numpy as np
 
 from app.domain.policy_config import VACIE_CONFIG
+
+
+def _solve_homography_dlt(src_pts: np.ndarray, dst_pts: np.ndarray) -> Optional[np.ndarray]:
+    """Pure-NumPy 4+ point planar homography solver when OpenCV is absent (e.g. serverless)."""
+    if len(src_pts) < 4 or len(src_pts) != len(dst_pts):
+        return None
+    rows = []
+    for (x, y), (u, v) in zip(src_pts, dst_pts):
+        rows.append([-x, -y, -1.0, 0.0, 0.0, 0.0, u * x, u * y, u])
+        rows.append([0.0, 0.0, 0.0, -x, -y, -1.0, v * x, v * y, v])
+    a_mat = np.asarray(rows, dtype=np.float64)
+    _, _, vt = np.linalg.svd(a_mat)
+    h = vt[-1].reshape(3, 3)
+    if abs(float(h[2, 2])) < 1e-9:
+        return None
+    return h / h[2, 2]
 
 
 def validate_planar_homography(
@@ -32,7 +51,10 @@ def validate_planar_homography(
 
     src = np.array(image_pts, dtype=np.float32)
     dst = np.array(site_pts, dtype=np.float32)
-    h_mat, _ = cv2.findHomography(src, dst, method=0)
+    if cv2 is not None:
+        h_mat, _ = cv2.findHomography(src, dst, method=0)
+    else:
+        h_mat = _solve_homography_dlt(src.astype(np.float64), dst.astype(np.float64))
     if h_mat is None:
         return {
             "valid": False,
@@ -42,8 +64,15 @@ def validate_planar_homography(
 
     holdout_err: Optional[float] = 0.0
     if holdout_img and holdout_site and len(holdout_img) == len(holdout_site):
-        h_pts = np.array([holdout_img], dtype=np.float32)
-        proj = cv2.perspectiveTransform(h_pts, h_mat)[0]
+        if cv2 is not None:
+            h_pts = np.array([holdout_img], dtype=np.float32)
+            proj = cv2.perspectiveTransform(h_pts, h_mat)[0]
+        else:
+            proj = []
+            for px, py in holdout_img:
+                vec = h_mat @ np.array([px, py, 1.0], dtype=np.float64)
+                denom = vec[2] if abs(float(vec[2])) > 1e-9 else 1e-9
+                proj.append((float(vec[0] / denom), float(vec[1] / denom)))
         errs = [
             float(math.hypot(proj[i][0] - holdout_site[i][0], proj[i][1] - holdout_site[i][1]))
             for i in range(len(holdout_site))
